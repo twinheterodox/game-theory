@@ -9,7 +9,7 @@ How many Nash equilibria can a game have when five players each choose between t
 
 The certificate gives 191 distinct regular equilibria for the exhibited game. Its five verification programs use only the Python standard library. A separate audit checker establishes the exact totals of 189 and 181 for the two comparison games.
 
-[Build and verification instructions](README.txt) · [Certificate guide and expected counts](checks/README.txt) · [Independent comparison checker](review/check_comparison_totals.py) · [Audit scope](review/verification.txt)
+[Build and verification instructions](README.txt) · [Certificate guide and expected counts](checks/README.md) · [Independent comparison checker](review/check_comparison_totals.py) · [Audit scope](review/verification.txt)
 
 The Lean supplement proves all three theorems from the real payoff tables and best-response conditions, including both bounds on the five-player maximum. [Formalization and build instructions](lean/README.md) · [Palomar verification record (v1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000033&version=1)
 
