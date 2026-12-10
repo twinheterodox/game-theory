@@ -11,7 +11,7 @@ The certificate gives 191 distinct regular equilibria for the exhibited game. It
 
 [Build and verification instructions](README.txt) · [Certificate guide and expected counts](checks/README.txt) · [Independent comparison checker](review/check_comparison_totals.py) · [Audit scope](review/verification.txt)
 
-The Lean supplement proves all three theorems from the real payoff tables and best-response conditions, including both bounds on the five-player maximum. [Formalization and build instructions](lean/README.md)
+The Lean supplement proves all three theorems from the real payoff tables and best-response conditions, including both bounds on the five-player maximum. [Formalization and build instructions](lean/README.md) · [Palomar verification record (v1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000033&version=1)
 
 ## License
 
