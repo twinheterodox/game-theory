@@ -1,0 +1,19 @@
+4 players, interior then four facets: [9, 2, 2, 2, 2]
+5 players, interior then four facets: [44, 9, 9, 9, 9]
+6 players, interior then four facets: [265, 44, 44, 44, 44]
+7 players, interior then four facets: [1854, 265, 265, 265, 265]
+Left block: 10 pairs, 13 simple roots.
+Right block: 45 univariate brackets with strict endpoint signs.
+Interior: 44   Six facets: 54
+Right triples in lexicographic order: [4, 4, 4, 3, 3, 3, 3, 3, 3, 2]
+Supports checked: 243
+Counts by number of mixers: [2, 0, 5, 20, 54, 44]
+Facets by player, action 0 then 1: [[9, 9], [0, 0], [9, 9], [0, 0], [9, 9]]
+All equilibria regular. Total: 125
+Pair blocks: 36 insertions and 4096 sets of impossible intersections.
+3 players, product game, interior plus all facets: 5
+4 players, product game, interior plus all facets: 17
+5 players, product game, interior plus all facets: 89
+6 players, product game, interior plus all facets: 529
+7 players, product game, interior plus all facets: 3709
+Quadratic identity and 16 endpoint slope sign patterns checked.

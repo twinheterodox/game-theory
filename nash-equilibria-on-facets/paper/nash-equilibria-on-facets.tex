@@ -1,0 +1,651 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage{tikz}
+\definecolor{linkblue}{RGB}{22,68,143}
+\definecolor{citegreen}{RGB}{0,102,69}
+\definecolor{urlviolet}{RGB}{111,43,143}
+\usepackage[colorlinks,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlviolet,
+pdfauthor={twinheterodox},
+pdftitle={A five-player binary game with 44 fully mixed Nash equilibria and nine on each of six facets}]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\Delta}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{A five-player binary game with 44 fully mixed\\
+Nash equilibria and nine on each of six facets}
+\author{twinheterodox\\{\small Prepared with Codex}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+We construct a five-player binary game with 44 regular fully mixed Nash equilibria. On each of six facets, where one player takes a specified pure action and the others mix, the game has nine regular equilibria. All seven counts are maximal. We prove that no seventh facet can attain nine when the interior count is 44 and every payoff difference factors over a common partition into blocks of two and three. With blocks of size at most two, we prove a sharp bound of 89 regular equilibria in the interior and on all ten facets together. For every \(m\ge4\) we construct an \(m\)-player game attaining the interior maximum and four facet maxima. We also prove that for \(m\ge4\) a maximum set of regular fully mixed equilibria determines each player's payoff difference up to a nonzero scalar.
+\end{abstract}
+
+\section{How many maxima can one game attain?}
+
+Five players each choose between two actions. There can be 44 regular Nash equilibria in which all five randomize. Now fix the first player at action~0. The remaining four can have nine regular equilibria in which they all randomize. For all nine to be regular equilibria of the original game, the first player must strictly prefer action~0 at each one. Can we meet all nine tests, keep all 44 equilibria, and do it again with action~1?
+
+We can do this for three different players in the same game. To see the difficulty, imagine that the other four players use the same nine profiles whichever action the first player takes. At any one of those profiles the first player cannot strictly prefer both actions. The opponents' equilibria must move, and they must move across the first player's indifference set.
+
+\subsection{Which equilibria count?}
+
+Number the players \(0,\ldots,m-1\). Write \(x_i\) for the probability that player \(i\) plays action~1. The strategy profiles form the cube \([0,1]^m\). Its interior consists of the \emph{fully mixed} profiles. A \emph{facet} fixes one coordinate at 0 or 1. We count only its relative interior, where all other players mix. The two facets fixing the same player form an opposite pair.
+
+Write \(\D_i\) for player \(i\)'s expected payoff from action~1 minus that from action~0, and call this function the player's \emph{row}. Each row is independent of \(x_i\) and affine in each opponent's probability separately. We call this last property \emph{multiaffinity}. Conversely any such rows specify a game. Give action~0 payoff zero and action~1 the value of the row at each pure opponent profile. Multiaffine interpolation recovers the specified rows.
+
+At equilibrium the mixing players \(S=\{i:0<x_i<1\}\) satisfy \(\D_i=0\). For a pure player \(i\) the required sign is \(\D_i\le0\) at \(x_i=0\) and \(\D_i\ge0\) at \(x_i=1\). An equilibrium is \emph{regular} if all pure players' inequalities are strict and the active Jacobian \((\partial\D_i/\partial x_j)_{i,j\in S}\) is nonsingular. We take the empty determinant to be one. A \emph{support} specifies who mixes and the action of each pure player.
+
+\newpage
+Let \(d_k\) count the derangements of \(k\) objects, the permutations with no fixed points. The first six values, starting at \(k=0\), are \(1,0,1,2,9,44\). McKelvey and McLennan's bound \cite{mm} gives at most \(d_k\) regular equilibria with \(k\) specified mixers and the actions of all other players specified. Indeed, freeze those actions and apply the fully mixed bound in the remaining game. The pure players' incentive tests can only reduce the count. Call a facet \emph{full} if it attains \(d_{m-1}\).
+
+\begin{theorem}\label{thm:six}
+There is a five-player binary game with rational payoffs and 44 regular fully mixed equilibria. Both facets are full for each of the three players \(0,2,4\). These counts persist on an open set of games. The rational game has rows of the form
+\begin{equation}\label{eq:split}
+                  \D_i=L_i(x_0,x_1)R_i(x_2,x_3,x_4),
+\end{equation}
+where the factors are multiaffine and omit \(x_i\). Among games of this form with 44 regular fully mixed equilibria, at most six individual facets can be full.
+\end{theorem}
+
+The game has \(44+6\cdot9=98\) regular equilibria in the interior and on just six facets. Why group three players together in~\eqref{eq:split}? If we partition the players into groups of at most two and each row is a product of factors on those groups, we prove that the interior and \emph{all ten} facets together contain at most 89 regular equilibria. The bound holds for any interior count, and we give a game attaining it (Proposition~\ref{prop:pairs}).
+
+Our game has 125 equilibria in all (Section~\ref{sec:checks}). Besevic exhibited a game with at least 193 regular equilibria, including 41 fully mixed equilibria and 56 with four mixers \cite[Theorem~1]{bes}. Our question specifies which supports must attain their individual maxima.
+
+\subsection{Changing the game}
+
+A useful starting point is a \emph{product row}, a product of one affine function of each opponent's probability, times a constant. Making such a row vanish amounts to setting one opponent's probability to a threshold. McKelvey and McLennan \cite[\S4]{mm} used this idea to attain \(d_m\), and Hertling and Vuji\'c \cite[\S\S3--4]{hv} arranged the thresholds to obtain many boundary equilibria too.
+
+In earlier work we replaced one product row and attained the interior maximum together with three full facets, including one opposite pair \cite[Theorem~3]{earlier}. To get a second pair we let two players each move the other's indifference set.
+
+\begin{theorem}\label{thm:four}
+For every \(m\ge4\), a rational binary game has \(d_m\) regular fully mixed equilibria and two full opposite pairs. These counts persist on an open set of games. The construction uses only two rows outside product form. For \(m\ge5\), every game attaining these maxima needs at least two such rows.
+\end{theorem}
+
+Openness refers to the full space of payoff tables. The factorization need not persist. Sections~\ref{sec:four} and~\ref{sec:loss} give the construction and its limitations. Sections~\ref{sec:game} and~\ref{sec:sharp} prove Theorem~\ref{thm:six}.
+
+Could we keep the 44 interior profiles and adjust the boundary counts? Each row has 16 coefficients, and each profile imposes one linear equation. The original row gives a nonzero solution. We prove that every solution is proportional to it.
+
+\begin{theorem}\label{thm:rigid}
+Let \(m\ge4\). Given the \(d_m\) distinct regular fully mixed equilibria of a binary game, the space of multiaffine functions of the opponents of \(i\) vanishing at all these profiles is the line spanned by \(\D_i\), for every player \(i\).
+\end{theorem}
+
+The scalar may be negative, reversing a player's pure incentives. Up to these signs the list therefore determines the best responses throughout the cube. It cannot recover a payoff added equally to both actions. Only the proof of Theorem~\ref{thm:rigid}, in Section~\ref{sec:rigid}, requires sheaf cohomology.
+
+\section{Counting assignments of equations to variables}\label{sec:capacity}
+
+Suppose three rows in three variables each omit their own variable. If each row is a product, a simple zero has one vanishing factor per row. The three factors must use different variables, since otherwise the Jacobian is singular. The two possible assignments are the two three-cycles. The same upper bound holds when each row is an arbitrary bilinear function of its two opponents. We will also need counts in which a row can use \emph{all} the variables under consideration.
+
+\begin{lemma}\label{lem:count}
+Consider \(k\) multiaffine equations in \(k\) variables, with a specified set of allowed variables for each equation. The number of simple common zeros is at most the number of bijections assigning to each equation one of its allowed variables.
+\end{lemma}
+
+\begin{proof}
+This is the multihomogeneous B\'ezout count used in the game setting in \cite[\S3]{mm} and \cite[\S2]{aps}. Here is a deformation argument that also explains why only simple roots need to be counted. Homogenize separately in each allowed variable, using degree one even for a constant dependence. Work on the product of \(k\) complex projective lines, so roots cannot escape at infinity.
+
+First take a product of linear factors in each equation, with distinct roots down each variable column. An empty product is one. No variable can annul two equations. Thus the zeros correspond exactly to the stated bijections, and each has an invertible Jacobian.
+
+In the complex coefficient space, the systems having a common zero with singular Jacobian form a closed algebraic set. Indeed the zero and rank conditions are algebraic in local coordinates and projection from the projective product is closed. Join the product system to any other system by a complex line. Only finitely many parameters on this line can be exceptional, since the product system is not exceptional. Off these parameters the number of zeros is locally constant by the implicit function theorem and compactness, hence constant by connectedness. At an exceptional parameter any finite list of simple zeros persists under perturbation, proving the bound there too.
+\end{proof}
+
+Suppose now that every row factors over a common partition of the coordinates, with one factor per block, as in~\eqref{eq:split}. Fix all pure actions. At a regular equilibrium each mixing row has exactly one zero factor, since two would make its derivative vanish. Assign the row to the block of that factor. Its derivative is supported on that block, so each block receives exactly as many rows as it has free coordinates.
+
+Call the number of bijections in Lemma~\ref{lem:count} the \emph{capacity} of a block for these rows. Allow every free coordinate of the block except the player's own. The product of the block capacities bounds the number of regular equilibria for this allocation. Summing the products counts each derangement of the mixing players once, according to the blocks containing its images.
+
+\begin{lemma}\label{lem:full}
+If a support with \(k\) mixers attains \(d_k\), every allocation of positive capacity attains its product bound. For each such allocation, every block attains its capacity in simple interior roots and every combination of those roots gives a regular equilibrium.
+\end{lemma}
+
+\begin{proof}
+For each allocation the equilibrium count is at most the product of the numbers of simple interior roots in the blocks, which is at most the product of their capacities. The latter products sum to \(d_k\), so equality holds at both steps for every allocation of positive capacity.
+\end{proof}
+
+For example, under~\eqref{eq:split}, assign rows 3 and 4 to the left block and rows \(0,1,2\) to the right. On the left either bijection works. On the right row~2 must avoid its own coordinate, leaving four bijections. A game attaining 44 must therefore get \(2\cdot4=8\) equilibria from this allocation alone.
+
+\section{Two opposite pairs with only two changed rows}\label{sec:four}
+
+We first prove the construction in Theorem~\ref{thm:four}. Put \(n=m-2\), name the two distinguished players \(0\) and \(\ell=m-1\), and call \(1,\ldots,n\) the ordinary players. In the earlier three-facet construction \cite[\S5]{earlier}, one player's switch moved a threshold of another row. Here each distinguished player makes the other impose a low threshold at action~0 and a high one at action~1. The issue is to keep all the interior equilibria when the two switches operate together.
+
+Set \(a=1/10,\ c=9/10\), and take distinct rationals \(b_h\in J=[1/5,2/5]\) for the ordinary players. Use
+\[
+ \D_h=\prod_{i\ne h}(x_i-b_h),\qquad
+ P=\prod_{h=1}^n(x_h-a),\qquad R=\prod_{h=1}^n(c-x_h).
+\]
+For \(j=0,\ell\), define
+\begin{equation}\label{eq:switch}
+ G_j=(1-x_j)P-k_j x_jR,\quad
+ \D_0=G_\ell,\quad \D_\ell=G_0,\qquad
+ k_0=1/M,\quad k_\ell=M,\quad M=7^n+1.
+\end{equation}
+The subscript on \(G_j\) names the coordinate that operates the switch. For example, fixing \(x_0\) at zero makes player \(\ell\)'s equation \(P=0\), whereas fixing it at one makes that equation \(R=0\).
+
+Why use such different scales? If all ordinary coordinates are in \(J\), then
+\[
+ 7^{-n}\le P/R\le1,\qquad
+ \text{since}\quad \frac17\le \frac{t-a}{c-t}\le\frac35\quad(t\in J).
+\]
+But a distinguished coordinate at \(t\in J\) would require the ratio \(D_j(t)=k_jt/(1-t)\) in order to annul \(G_j\) when \(R\ne0\). Since \(1/4\le t/(1-t)\le2/3\),
+\begin{equation}\label{eq:separate}
+       D_0(t)<7^{-n},\qquad D_\ell(t)>1.
+\end{equation}
+Thus neither switch can leave all the coordinates in the threshold interval.
+
+\subsection{First fix one player}
+
+In both the interior and the four facets of interest, every ordinary player mixes. Choose for each row \(h\) a coordinate \(f(h)\ne h\) at which its factor vanishes. This pins \(x_{f(h)}=b_h\). The pins use distinct mixing coordinates, since the \(b_h\) are distinct and interior.
+
+Fix \(x_j\) at 0 or 1 for a distinguished player \(j\), and write \(i\) for the other one. There is one free mixing coordinate after the pins. If it is \(x_i\), all ordinary coordinates are pinned, and neither \(P\) nor \(R\) vanishes. Otherwise \(x_i\) is pinned and an ordinary coordinate is free. The equation \(G_j=0\) sets it to \(a\) at action~0 and \(c\) at action~1, in each case with nonzero derivative. The fixed player's row \(G_i\) now equals
+\[
+           -k_i x_iR<0\quad\text{at action 0},\qquad
+           (1-x_i)P>0\quad\text{at action 1}.
+\]
+This is exactly the desired reversal. The successful choices of pins correspond to the derangements of the \(m-1\) mixers, since row \(i\) must take the remaining coordinate and cannot take its own.
+
+\subsection{Now let both players mix}
+
+Two coordinates remain free. Denote the products in \(P,R\) over just the pinned ordinary coordinates by \(A,B\), respectively. Both are positive. In each of the following cases we count completions of the pins and check the Jacobian of the two remaining equations in the two free coordinates.
+
+\paragraph{Two ordinary coordinates \(u,v\).}
+Both distinguished coordinates are pinned. By~\eqref{eq:separate} the two equations are independent linear combinations of \(P\) and \(R\), so
+\[
+             A(u-a)(v-a)=0,\qquad B(c-u)(c-v)=0.
+\]
+This gives \((a,c)\) and \((c,a)\), both simple. Dividing by \(R\) here would lose both solutions.
+
+\paragraph{One ordinary coordinate \(u\) and one distinguished coordinate \(x_i\).}
+The other distinguished coordinate is pinned at \(x_j=t\). Put \(D=D_j(t)\). The equation \(G_j=0\) gives \(A(u-a)=DB(c-u)\), whence
+\[
+              u=\frac{Aa+DBc}{A+DB},\qquad x_i=\frac{D}{D+k_i}.
+\]
+Indeed \(a<u<c\), so \(P/R=D\) and the second equation gives \(x_i\). The separation in~\eqref{eq:separate} puts \(u\) outside \(J\). It also puts \(x_i\) outside \(J\), since the two ranges \(D_i(J)\) and \(D_j(J)\) are disjoint. The reduced Jacobian is triangular with diagonal entries \((1-t)A+k_jtB\) and \(-(P+k_iR)\).
+
+\paragraph{Both distinguished coordinates.}
+All ordinary coordinates are pinned. With \(T=P/R\), the two equations give \(x_j=T/(T+k_j)\) for \(j=0,\ell\). Both coordinates lie in \((0,1)\setminus J\) by~\eqref{eq:separate}. In the order \(G_0,G_\ell\) the reduced Jacobian is diagonal with nonzero entries \(-(P+k_jR)\).
+
+\medskip
+In the interior and on the facets every free coordinate avoids \(J\). Each ordinary row thus has exactly one zero factor, which recovers the pin. In the pinned columns these rows give a nonsingular diagonal block after reordering. The reduced Jacobians just checked give regularity of the whole profile.
+
+The three interior cases give two, one and one completions. These are exactly the numbers of ways to extend \(f\) to a derangement. If both free coordinates are ordinary, either order works. A free distinguished coordinate must be taken by the other distinguished row, forcing the order in the remaining cases. This gives \(d_m\) interior equilibria.
+
+Finally, at any regular equilibrium the implicit function theorem continues the mixing probabilities under small changes of the payoffs. The pure incentives remain strict. Finitely many disjoint neighborhoods suffice to continue all the equilibria just constructed simultaneously. The individual upper bounds show that the counts on these supports stay maximal.
+
+\section{Why changing one row cannot suffice}\label{sec:loss}
+
+For five players the construction gives \(44+4\cdot9=80\) equilibria in the interior and on the four chosen facets. With only one unrestricted row even the combined count is at most 78. The shortfall comes from a conflict between crossing a threshold on the boundary and retaining two solutions in the interior.
+
+\begin{proposition}\label{prop:one}
+Suppose \(m\ge5\) and all rows except possibly row \(q\) are products of affine factors, one per opponent. Choose \(p\) players and let \(j\) equal one if \(q\) is chosen and zero otherwise. Let \(I\) count regular fully mixed equilibria and \(B\) count regular equilibria on the \(2p\) chosen facets. Then
+\begin{equation}\label{eq:loss}
+ I+B\ \le\ d_m+(2p-j)d_{m-1}-2\binom{p-j}{2}d_{m-3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the bound when each affine factor has nonzero slope and the roots in any one coordinate are distinct and avoid the endpoints. These conditions are dense in the factor coefficients. Any finite collection of regular equilibria persists on its respective supports under a small perturbation of these coefficients. The roots need not lie in the unit interval.
+
+As in Section~\ref{sec:four}, a regular equilibrium assigns each mixing product row to its unique zero factor. If \(q\) mixes, it must take the one remaining coordinate, since the derivative in that coordinate must be nonzero. In particular this coordinate cannot be \(q\). Each derangement gives at most one regular solution, since the final equation is affine in the remaining coordinate. If \(q\) is fixed, any assignment on its two facets gives the same opponent profile at both endpoints, so at most one endpoint can pass the strict sign test. This accounts for the term \(-j d_{m-1}\).
+
+Now choose two ordinary players \(i,k\) among the \(p-j\) selected players. Fix a derangement of the remaining \(m-3\) players outside \(\{i,k,q\}\), assigning their rows to one another's coordinates. If a pin falls outside the open interval, none of the six assignments below works. Otherwise substitute the pins and write \(s=x_i,\ t=x_k,\ z=x_q\). We are left with
+\begin{equation}\label{eq:core}
+ \D_i=A(t-a)(z-b),\qquad
+ \D_k=C(s-d)(z-e),\qquad \D_q=H(s,t),
+\end{equation}
+where \(A,C\ne0,\ b\ne e\), and \(H\) is multiaffine. Here \(a,b,d,e\) denote roots of the indicated factors.
+
+Consider just six assignments. On each of the two vertical edges \(s=0,1\) of the \(s,t\) square, rows \(k,q\) exchange coordinates, so \(z=e\) and \(H(s,t)=0\). On the horizontal edges \(t=0,1\), rows \(i,q\) exchange coordinates, so \(z=b\) and \(H(s,t)=0\). The two interior assignments are the three-cycles on these players. One pins \(t=a,z=e\) and needs \(H(s,a)=0\). The other pins \(s=d,z=b\) and needs \(H(d,t)=0\).
+
+If both vertical assignments work, write \(H(v,t)=L_v(t-T_v)\) for \(v=0,1\), with \(L_v\ne0\) and \(0<T_v<1\). The fixed player's incentives \(A(e-b)(T_v-a)\) have opposite signs. Thus \(a\) lies strictly between \(T_0,T_1\).
+
+If even one horizontal assignment works, say at \(t=w\), the values \(H(0,w),H(1,w)\) have opposite signs. The differences \(w-T_0,w-T_1\) have the same sign, so \(L_0L_1<0\). At height \(a\) the differences instead have opposite signs. Hence \(H(0,a)H(1,a)>0\), ruling out the first interior cycle. Exchanging the roles of the two axes gives the other exclusion.
+
+The figure shows a numerical instance of the exclusion. Here \(H(0,t)=t-1/4\) and \(H(1,t)=3/4-t\). Each edge meets \(H=0\), yet at \(a=1/2\) we have \(H(s,a)=1/4\) for every \(s\).
+
+\begin{center}
+\begin{tikzpicture}[x=5.2cm,y=2.7cm,thick,font=\small]
+\fill[linkblue!4] (0,0) rectangle (1,1);
+\draw (0,0) rectangle (1,1);
+\draw[linkblue,very thick,domain=0:.25,samples=50] plot (\x,{(.25-\x)/(1-2*\x)});
+\draw[linkblue,very thick,domain=.75:1,samples=50] plot (\x,{(.25-\x)/(1-2*\x)});
+\draw[citegreen,dashed] (0,.5)--(1,.5) node[right] {\(t=a\)};
+\foreach \x/\y in {0/.25,.25/0,.75/1,1/.75}
+  \fill[linkblue] (\x,\y) circle (1.9pt);
+\node[left] at (0,.25) {\(T_0\)};
+\node[right] at (1,.75) {\(T_1\)};
+\node[left] at (0,1) {\(t=1\)};
+\node[left] at (0,0) {\(t=0\)};
+\node[below] at (0,0) {\(s=0\)};
+\node[below] at (1,0) {\(s=1\)};
+\node[linkblue] at (.45,.83) {\(H=0\)};
+\draw[linkblue,->] (.536,.83)--(.867,.8406);
+\node[citegreen,above] at (.5,.5) {\(H>0\)};
+\end{tikzpicture}
+\end{center}
+
+Four successful edges therefore cost both cycles, and three cost at least one. Even with two or fewer successful edges, at most four of the six assignments work. Each derangement outside the three players thus costs at least two. These losses add over ordinary pairs. In the interior the cycle containing \(q\) identifies the pair. On a facet the fixed player and the transposition partner of \(q\) identify it. This proves~\eqref{eq:loss}.
+\end{proof}
+
+For \(m\ge5\) and \(p=2\), the bound is strictly below \(d_m+4d_{m-1}\) whether or not \(q\) is selected. This proves the necessity in Theorem~\ref{thm:four}. At \(m=4\) the loss for two ordinary players vanishes because \(d_1=0\). When \(q\) is selected the bound \(d_m+3d_{m-1}\) is attained by the earlier three-facet game \cite[Theorem~3]{earlier}, taking its exceptional player and its player with two full facets.
+
+\subsection{What pairs of variables can achieve}\label{sec:pairs}
+
+Suppose the players are divided into blocks and each row is a product of one factor per block. A singleton block gives little freedom. If its player is fixed, the mixing equations for the other players are the same at both endpoints up to constant factors. A pair block seems more promising, since fixing one member can move the other's mixing probability. We show that every equilibrium beyond \(2d_{m-1}\) on the four facets of a pair costs an interior equilibrium.
+
+\begin{proposition}\label{prop:pairs}
+Let \(m\ge3\) and suppose the rows factor over a common partition as in Section~\ref{sec:capacity}. Select \(p\) players. Let \(u\) count the selected players in singleton blocks and let \(t\) count the two-player blocks with both members selected. Other blocks may have any size. If \(I\) counts regular fully mixed equilibria and \(B\) counts regular equilibria on the \(2p\) selected facets, then
+\[
+                    I+B\le d_m+(2p-u-2t)d_{m-1}.
+\]
+For a partition into pairs and singletons, the maximum number of regular equilibria in the interior and on all facets together is \(d_m+m d_{m-1}\).
+\end{proposition}
+
+\begin{proof}
+We label regular equilibria by derangements. For each block, fix its pure actions, its mixing players and the rows assigned to it. By Lemma~\ref{lem:count} we can give the simple interior roots of these factor equations distinct labels, using the allowed bijections from those rows to the free coordinates. Use the same labeling whenever the block equations are unchanged. Combining the labels gives a derangement of the mixing players. On a given support this label determines at most one regular equilibrium.
+
+If a singleton player is fixed, the same label at both endpoints would give the same opponent profile, so at most one endpoint passes the strict test. Thus a selected singleton contributes at most \(d_{m-1}\). For each of the \(p-u-2t\) players counted by neither \(u\) nor \(2t\), use the bound \(2d_{m-1}\).
+
+\paragraph{Compare the four facets of a pair.}
+Fix a fully selected block \(A=\{i,k\}\), with coordinates \(s=x_i,\ v=x_k\). Write \(L_h\) for the factor of row \(h\) on \(A\). Match each derangement on the mixers other than \(i\) with the derangement obtained by interchanging the names \(i,k\). The latter is a label for the facets fixing \(k\). In the first label some row \(j\notin A\) takes coordinate \(k\). In the second this same row takes \(i\).
+
+There are \(d_{m-1}\) matched pairs of labels. Each can occur at most four times, once per facet. We count the first two occurrences in each pair toward the bound \(2d_{m-1}\) for this block. A third requires one label to occur at both its endpoints and the other at least once. A fourth requires both labels to occur twice. We will associate each occurrence beyond two with a distinct missing interior label.
+
+\paragraph{Why a repetition costs an interior label.}
+Suppose the first label occurs at both endpoints and the second occurs at least once. All blocks outside \(A\) give the same roots at the two occurrences of the first label. Only \(v\) can change among the opponents of \(i\). Write
+\[
+                 L_j(c,v)=a_c(v-v_c),\qquad c=0,1.
+\]
+Regularity gives \(a_c\ne0\) and \(0<v_c<1\). The outside factors of row \(i\) have the same nonzero product at both endpoints. Thus \(L_i(v_0)\) and \(L_i(v_1)\) have opposite signs. The root \(v_*\) of the affine function \(L_i\) lies strictly between \(v_0\) and \(v_1\).
+
+The second label supplies a simple interior root of \(L_j(s,e)=0\) for some \(e=0,1\), possibly with different outside roots. Consequently \(a_0(e-v_0)\) and \(a_1(e-v_1)\) have opposite signs. Since \(e-v_0,e-v_1\) have the same sign, \(a_0a_1<0\). At \(v_*\) the two differences have opposite signs. Hence \(L_j(0,v_*)\) and \(L_j(1,v_*)\) have the same strict sign, just as in the figure in Section~\ref{sec:loss}. The equations \(L_i=L_j=0\) have no common interior root in \(A\).
+
+Insert \(i\) into the first derangement by replacing the arrow
+\[
+                        j\longrightarrow k
+             \qquad\text{by}\qquad j\longrightarrow i\longrightarrow k .
+\]
+This gives a derangement of all \(m\) players. It assigns rows \(i,j\) to \(A\), so it cannot label an interior equilibrium. If the second label also repeats, interchange \(i,k\) to obtain a second missing derangement.
+
+For example, let \(A=\{0,1\}\). Suppose the label \((1\,2)(3\,4)\) occurs on both facets fixing 0, and \((0\,2)(3\,4)\) occurs on a facet fixing 1. The arrow \(2\to1\) becomes \(2\to0\to1\), so the missing interior label is \((2\,0\,1)(3\,4)\). If both labels repeat, \((2\,1\,0)(3\,4)\) is missing too.
+
+\paragraph{Why the missing labels are distinct.}
+In the new derangement the block \(A\) has no interior root for its assigned equations. Every other block has an actual simple interior root from the repeated facet label. Thus the missing derangement identifies \(A\) uniquely, even when several pairs are under consideration. Of the two rows assigned to \(A\), only \(i\) belongs to \(A\). Deleting \(i\) recovers the repeated label. This proves injectivity.
+
+Exactly \(d_m-I\) interior labels are missing. The \(t\) pairs therefore contribute at most \(2t d_{m-1}+d_m-I\) in all. Adding the bounds for the \(u\) singletons and \(p-u-2t\) remaining players gives the inequality.
+
+\paragraph{Attainment.}
+When all players are selected and all blocks have size one or two, \(u+2t=m\). Take distinct rationals \(b_i\in(0,1)\) and use the product construction of \cite[\S4]{mm},
+\[
+                    \D_i=\prod_{h\ne i}(x_h-b_i).
+\]
+These rows factor over any partition. Each derangement gives a regular interior equilibrium by assigning each row's threshold to its image coordinate. Fixing player \(i\) gives the same \(d_{m-1}\) simple opponent roots at either endpoint. At every one the fixed row equals \(\prod_{h\ne i}(b_h-b_i)\ne0\), so exactly one endpoint works. All active Jacobians are nonsingular since the zero factors occur in distinct columns.
+\end{proof}
+
+In particular the partition \(2+2+1\) gives a sharp bound of \(44+5\cdot9=89\). We now replace one pair and the singleton by a block of three.
+
+\section{A game attaining all seven maxima}\label{sec:game}
+
+We give the rows explicitly and verify the 98 equilibria using only rational substitutions and changes of sign. The idea is to work backwards from the fixed players' incentives. The left factors will give player~4 the same sign at every relevant intersection. For player~2 there will be one exception. We arrange for the right factors to reverse exactly that exception.
+
+Write \(u=x_0,\ v=x_1\), and rescale two of the other coordinates by setting
+\[
+ X=(12x_4-1)/10,\qquad T=10x_3-5,\qquad Y=x_2.
+\]
+The open right box is \((-.1,1.1)\times(-5,5)\times(0,1)\) in the order \(X,T,Y\). All terminating decimals represent exact rationals. In particular \(T=X\) can hold with player~3 mixing even when player~4 plays a pure action.
+
+\subsection{The left factors}
+
+In player order the left factors are
+\begin{align}
+ (L_0,L_1,L_2,L_3,L_4)&=(v-1/3,\ u-11/67,\ G_1,\ G_2,\ G_3),\label{eq:left}\\
+ G_j&=v-\tfrac14-\tfrac12u-\tfrac{j}{100}(u-\tfrac13)(v-\tfrac7{12})
+                                     -\tfrac{j^2}{100000}.\notag
+\end{align}
+The last three zero curves are slight perturbations of the line \(v=1/4+u/2\). We want every pair of them to cross twice. Subtracting \(G_j=G_k=0\) for \(j\ne k\) gives
+\[
+ v=\tfrac14+\tfrac12u-\tfrac{jk}{100000},\qquad
+ (u-\tfrac13)(v-\tfrac7{12})=-\tfrac{j+k}{1000}.
+\]
+After substitution the left side of the second equality minus the right side has signs \(+,-,+\) at \(u=1/3,1/2,2/3\). The two roots of this quadratic are simple and interior. The subtraction and substitution are reversible by nonsingular linear combinations of the equations, so the intersections are transverse. The unused \(G_l\) equals \(-(l-j)(l-k)/100000\), and neither straight line \(L_0=0,L_1=0\) meets these intersections.
+
+Each \(G_j\) increases strictly in \(v\) and decreases strictly in \(u\) on the square. Its zero goes from below \(v=1/3\) at \(u=0\) to above it at \(u=1\), staying in \(0<v<1\). Thus every pair involving a straight line meets once and transversely. To locate those intersections relative to the other curves, the key choice is
+\[
+       \big(\sgn G_1,\sgn G_2,\sgn G_3\big)(11/67,1/3)=(+,+,-).
+\]
+In particular \(11/67\) lies between the crossings of \(G_1\) and \(G_3\) with \(v=1/3\). Along either straight line the three \(G_j\) are strictly ordered \(G_1>G_2>G_3\) at the crossings. Indeed on \(v=1/3\) all three roots have \(u<1/3\), and on \(u=11/67\) all have \(v<7/12\). The product in~\eqref{eq:left} is positive there.
+
+For a facet fixing player 2 or 4, two of the other four rows vanish on the right and the complementary two on the left. Write \(01\) for the right pair of rows 0 and 1, and similarly for other pairs. The table gives the signs needed to make the fixed player's action strictly optimal.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Fixed player & Right pair & Left sign of fixed row & Required right signs at 0, 1\\
+\midrule
+2 & \(01\) & \(-\) & \(+,-\)\\
+2 & all other pairs & \(+\) & \(-,+\)\\
+4 & all pairs & \(-\) & \(+,-\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, fixing player 2 and assigning \(01\) to the right leaves \(G_2=G_3=0\) on the left. At both intersections \(G_1=-2/100000\). All five other choices give \(G_1>0\). By Lemma~\ref{lem:full} each of the two required right roots for \(01\) must work with both left roots. This one entry accounts for four of the nine equilibria on each facet.
+
+\subsection{The right factors}
+
+Write \(F_0,F_1\) for the right factors of the first two rows. They have two jobs. When player~0 is fixed, row~1 must vanish on the right, since \(L_1=u-11/67\ne0\). Each possible left root then puts \(v\) below \(1/3\) at \(u=0\) and above \(1/3\) at \(u=1\). Thus \(L_0=v-1/3\) already has the required sign. We need \(F_0>0\) at the relevant zeros of \(F_1\), or equivalently \(F_1-F_0<0\) there.
+
+Yet when both rows are assigned to the right, we need many \emph{common} zeros. In particular, the four equilibria just counted for player~2 need the exceptional signs in the first line of the table. We factor \(F_1-F_0\) into two terms. This gives two branches on which to find common zeros, while letting us control the sign of the difference away from them.
+
+Put \(P=.05,\ Q=.6,\ V=.95\) and set
+\begin{align}
+ (R_0,R_1,R_2,R_3,R_4)&=(F_0,F_1,H,C,K),\label{eq:right}\\
+ H&=T-X,\qquad C=(X-P)(Y-Q),\qquad K=Y-T,\notag\\
+ F_0&=(1-Y)A+YB,\qquad F_1=F_0+(Y-V)N,\notag\\
+ N&=(X+1)T-2X+2/9,\notag\\
+ A&=(252X+126)T-379X+58,\notag\\
+ B&=(6426-5355X)T+1910X-3192.\notag
+\end{align}
+Each product \(L_iR_i\) omits \(x_i\) and is multiaffine in its opponents. These are the payoff differences of the game.
+
+To see the choice of coefficients, consider the exceptional pair \(01\) at \(Y=0,1\). The equality \(F_1-F_0=0\) forces \(N=0\), so
+\[
+       T=n(X)=\frac{2X-2/9}{X+1},\qquad
+       H=n(X)-X=-\frac{(X-1/3)(X-2/3)}{X+1}.
+\]
+Thus \(H\) is positive between \(1/3\) and \(2/3\), negative outside. To put the roots on opposite sides of this sign test, we chose \(A,B\) so that
+\begin{align}
+ U(X)&=(X+1)A(X,n(X))=125(X-.4)(X-.6),\label{eq:UW}\\
+ W(X)&=(X+1)B(X,n(X))=-8800(X-.7)(X-.75).\notag
+\end{align}
+At \(Y=0\) the roots are \(.4,.6\), both inside the interval. At \(Y=1\) they are \(.7,.75\), both outside. This gives the two exceptional signs exactly where they are needed.
+
+\subsection{Checking the interior}\label{sec:brackets}
+
+Three rows must vanish on the right. For example, if these are \(0,1,2\) we need four points, since \(H=0\) uses one of \(X,T\) and the remaining two equations can use the other coordinate and \(Y\) in either order. Here and in the facet calculations, a bracket \((l,r)\) with signs \(+,-\) means that the displayed function of a single variable has those signs at \(l,r\), respectively. On each branch we give as many disjoint brackets as the polynomial degree after clearing positive denominators, so each contains a simple root. The checks use rational arithmetic throughout. The program \texttt{checks/check\_intervals.py} in the verification archive reproduces the substitutions.
+
+\paragraph{Just one of \(F_0,F_1\).}
+The other two rows among \(H,C,K\) leave a single variable \(w\). The factor \(C\) gives two branches, \(X=P\) and \(Y=Q\). Put
+\[
+         I_0=(0,.03),\qquad I_-=(2/3,.70),\qquad I_+=(.85,.90).
+\]
+The following endpoint signs hold for both \(F_i\), \(i=0,1\).
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Other rows & \((X,T,Y)\) & Brackets and signs for \(F_i\)\\
+\midrule
+\(H,C\) & \((P,P,w)\) & \(I_0\ (+,-)\)\\
+        & \((w,w,Q)\) & \(I_-\ (-,+),\ I_+\ (+,-)\)\\
+\(H,K\) & \((w,w,w)\) & \(I_0\ (+,-),\ I_-\ (-,+),\ I_+\ (+,-)\)\\
+\(C,K\) & \((P,w,w)\) & \(I_0\ (+,-),\ (.45,.51)\ (-,+)\)\\
+        & \((w,Q,Q)\) & \((.50,.52)\ (+,-)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, on the diagonal \(A=252w^2-253w+58\) and \(B=-5355w^2+8336w-3192\). Interpolating with weights \(1-w,w\) gives a cubic. For \(F_1\) we add \((w-V)(w-1/3)(w-2/3)\). The three intervals give all three roots of either cubic.
+
+Each triple in this table has three simple roots. Indeed the two branch constraints are independent linear equations, the unused factor of \(C\) is nonzero when \(C\) is used, and the remaining root is simple along the line. The facets of player~0 will require the inequality
+\begin{equation}\label{eq:negative}
+                  F_1-F_0=(Y-V)N<0
+                  \quad\text{at every root in the table}.
+\end{equation}
+Inside the brackets \(Y<V\). When \(T=X\), we have \(N=(X-1/3)(X-2/3)>0\). In the last two lines \(N(P,w)>0\) and \(N(w,Q)>0\), respectively.
+
+\paragraph{Neither \(F_0\) nor \(F_1\).}
+The triple \(H,C,K\) forces \(X=T=Y=P\) or \(Q\), both simple solutions. Neither value is among the diagonal roots above.
+
+\paragraph{Both \(F_0\) and \(F_1\).}
+Replace \(F_1\) by \(F_1-F_0\). One branch has \(Y=V\). On the other, \(N=0\), equation~\eqref{eq:UW} reduces \(F_0=0\) to
+\[
+                   (1-Y)U(X)+YW(X)=0.
+\]
+Write \(b(X)=U(X)/(U(X)-W(X))\) wherever defined. Direct substitution gives
+\[
+ 0<b(X)<.1\qquad\bigl(X=-.1,\,1.1,\,P,\,1/3,\,2/3\bigr).
+\]
+Let \(J_-=(.69,.70)\) and \(J_+=(.75,.76)\). The signs in the table refer to \(F_0\) after the indicated substitutions.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Third row & Constraints & Roots or brackets and signs\\
+\midrule
+\(H\) & \(Y=V,\ T=X\) & \(X\in I_-\ (-,+),\ I_+\ (+,-)\)\\
+      & \(N=0,\ T=X\) & \(X=1/3,\,2/3,\quad Y=b(X)\)\\
+\(C\) & \(X=P,\ Y=V\) & \(T\in(.49,.52)\ (-,+)\)\\
+      & \(X=P,\ N=0\) & \(T=n(P),\quad Y=b(P)\)\\
+      & \(Y=Q,\ N=0\) & \(X\in J_-\ (-,+),\ J_+\ (+,-)\)\\
+\(K\) & \(Y=V,\ T=V\) & \(X\in(.90,.94)\ (+,-)\)\\
+      & \(N=0,\ T=Y\) & \(X\in(1/9,.12)\ (+,-),\ J_-\ (-,+),\ J_+\ (+,-)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last line substitute \(Y=n(X)\) and multiply \((1-n(X))U+n(X)W\) by \(X+1\), giving a cubic. The function \(n\) increases from zero at \(1/9\) to less than \(V\) at \(.76\). Thus the three roots are interior and avoid the branch \(Y=V\). In the other lines the branches are likewise disjoint at the listed roots. Solving \(N=0\) uses the nonzero coefficient \(X+1\), and the two roots of \(N(X,X)\) are simple. Together with the linear solves and bracket tests this gives four simple roots per triple.
+
+There can be no fourth right zero at a listed triple. A common zero of \(H,C,K\) with \(F_i\) was excluded on the diagonal. A common zero of both \(F_i\) with two other rows would contradict~\eqref{eq:negative}. Hence we can combine each right triple with every root of its complementary left pair. The count is
+\[
+ \underbrace{3\cdot4\cdot2}_{\text{both }F_i}
+ +\underbrace{6\cdot3\cdot1}_{\text{one }F_i}
+ +\underbrace{1\cdot2\cdot1}_{\text{neither}}=44.
+\]
+Each mixing row has exactly one zero factor. Its derivative is the derivative of that factor multiplied by the other, nonzero factor. Reordering the rows thus gives two nonsingular diagonal blocks.
+
+\subsection{Checking the six facets}\label{sec:facets}
+
+\paragraph{Player 2 fixed.}
+Here \(Y=0\) or \(1\), and player~2's right factor is \(H=T-X\). We already checked both roots of the exceptional pair \(01\) on each facet in~\eqref{eq:UW}. The five other pairs give the following solutions, where \(i=0,1\).
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Right pair & \(Y=0\) & \(Y=1\)\\
+\midrule
+\(i3\) & \(X=P,\quad -.30<T<-.26\) & \(X=P,\quad .49<T<.52\)\\
+\(i4\) & \(T=0,\quad .15<X<.16\) & \(T=1,\quad .93<X<.95\)\\
+\(34\) & \(X=P,\quad T=0\) & \(X=P,\quad T=1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining affine \(F_i\) has endpoint signs \(-,+\) in the first line and \(+,-\) in the second. Thus \(H\) is negative in the left column and positive in the right, as required for these five pairs. The \(01\) roots are off \(C=0\) and \(K=0\), and the \(34\) root is off both \(F_i=0\), excluding an extra active zero. The two simple \(01\) roots each combine with two left roots. The other five combine with one each, giving nine.
+
+\paragraph{Player 4 fixed.}
+Here \(X=e\) with \(e=-.1\) or \(1.1\), and we need \(K=Y-T\) positive at the first endpoint and negative at the second. One root of \(01\) uses \(T=n(e),\ Y=b(e)\). This works since \(n(-.1)<0\), \(.9<n(1.1)<V\) and \(0<b(e)<.1\). For the other root and all remaining pairs we have
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Right pair & \(X=-.1\) & \(X=1.1\)\\
+\midrule
+\(01,\ Y=V\) & \(.40<T<.60\) & \(1.5<T<2.1\)\\
+\(i2\) & \(T=-.1,\quad 0<Y<.20\) & \(T=1.1,\quad 0<Y<.20\)\\
+\(i3\) & \(Y=Q,\quad .40<T<.60\) & \(Y=Q,\quad 1.5<T<2.1\)\\
+\(23\) & \(T=-.1,\quad Y=Q\) & \(T=1.1,\quad Y=Q\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both columns the bracket signs are \(-,+\) for \(F_0\) in row \(01\). For \(F_i\) they are \(+,-\) in row \(i2\) and \(-,+\) in row \(i3\). Again the \(01\) solutions miss both other active right zeros, and the \(23\) solution misses both \(F_i\) zeros. The \(K\) signs now give the required strict preferences and the same count of nine on each facet.
+
+\paragraph{Player 0 fixed.}
+Only \(v\) remains free on the left. Row~1 cannot use it, so exactly one of \(G_1,G_2,G_3\) supplies its root. At \(u=0\) each root lies below \(1/3\), and at \(u=1\) each lies above. The right triple uses \(F_1\) and two of \(H,C,K\). At all nine resulting profiles, \(F_0>0\) by~\eqref{eq:negative}. Thus \(\D_0=(v-1/3)F_0\) has the required sign at both endpoints.
+
+In each facet calculation the block roots are simple and the unused factors are nonzero. This proves regularity. The persistence argument in Section~\ref{sec:four} applies also here, proving the attainment and openness assertions of Theorem~\ref{thm:six}.
+
+\section{Why a seventh full facet is impossible}\label{sec:sharp}
+
+Assume~\eqref{eq:split} and suppose there are 44 regular fully mixed equilibria. Apply Proposition~\ref{prop:pairs} to players 0 and 1, taking \(p=2,\ u=0,\ t=1\). Their four facets together contain at most \(2d_4=18\) regular equilibria, so at most two can be full. To bound the number on the right we find a single three-player game that every full right facet must contribute to.
+
+\subsection{A restriction on three-player games}
+
+In this subsection call a facet \emph{occupied} if its relative interior contains a regular equilibrium. Thus the fixed player strictly prefers the chosen action and the other two mix.
+
+\begin{lemma}\label{lem:cube}
+A three-player binary game with two regular fully mixed equilibria has at most four occupied facets. If four are occupied, they form two opposite pairs.
+\end{lemma}
+
+\begin{proof}
+Suppose both facets fixing the first player are occupied. We show that one of the other two players has neither facet occupied. This suffices, since any four facets of the cube include an opposite pair.
+
+Write the mixing probabilities as \(x,y,z\) and the three rows as
+\[
+ f(y,z)=\alpha+\beta y+\gamma z+\delta yz,\qquad
+ a(x)+b(x)z,\qquad c(x)+d(x)y,
+\]
+with \(a,b,c,d\) affine. We use the usual quadratic elimination for three players \cite[\S4.1, (7)--(11)]{jvs}, in the normalization of \cite[Lemma~4.2, (4)]{bes4}. Our test will compare its signs at the two endpoints. Set
+\[
+             q=\alpha bd-\beta bc-\gamma ad+\delta ac .
+\]
+Whenever the last two rows vanish, \(a=-bz\) and \(c=-dy\), so
+\[
+                    q(x)=b(x)d(x)f(y,z).
+\]
+This uses no division, even when a slope vanishes.
+
+The two fully mixed equilibria give two distinct roots in \(0<x<1\). Indeed, at a common \(x\) at least one of \(b,d\) must be nonzero, since otherwise the last two Jacobian rows are supported in the first column. That slope fixes one of \(y,z\). Two solutions for the remaining variable would then give a whole segment of zeros by affinity, contrary to regularity.
+
+At \(x=s\), \(s=0,1\), let \(y_s,z_s\) be the mixing probabilities on the occupied facet. Regularity gives \(b(s)d(s)\ne0\), and strict incentives give
+\[
+                   f(y_0,z_0)<0<f(y_1,z_1).
+\]
+Thus \(q\) is nonzero at the endpoints. Since it has degree at most two and two distinct interior roots, its endpoint signs agree. Since \(f\) changes sign, \(bd\) must change sign too. Thus \emph{exactly one} of the slopes \(b,d\) changes sign between 0 and 1.
+
+If a facet \(y=e\) is occupied, \(c(x)+d(x)e\) has a simple interior root by the active Jacobian. Its endpoint values \(d(s)(e-y_s)\) have opposite signs. As \(e=0\) or 1, the differences \(e-y_0,e-y_1\) have the same sign. Hence \(d\) changes sign. Similarly an occupied facet fixing \(z\) forces \(b\) to change sign. At most one of these two players can have an occupied facet.
+\end{proof}
+
+For comparison, the sign and index tests in our earlier paper \cite[\S3.1]{earlier} and in \cite[Lemma~7]{bes} leave a candidate called type B. Its counts are zero pure equilibria, five with two mixers and two fully mixed. Since each facet contributes at most one regular two-mixer equilibrium, those five would require five occupied facets. Lemma~\ref{lem:cube} rules out this candidate for regular games.
+
+\newpage
+
+\subsection{One three-player game for all the right facets}
+
+Assign rows 0 and 1 to the left in the interior. Lemma~\ref{lem:full} gives a unique simple left root \((u_*,v_*)\). Each of the two right roots combines with it, so all three multipliers \(L_j(u_*,v_*)\) for \(j=2,3,4\) are nonzero. The three-player game with rows
+\[
+                  L_j(u_*,v_*)R_j,\qquad j=2,3,4,
+\]
+therefore has two regular fully mixed equilibria.
+
+On a full facet fixing a right player, assign rows 0 and 1 to the left again. The right block now has capacity \(d_2=1\). Lemma~\ref{lem:full} forces that one root to occur with the same \((u_*,v_*)\). The active right equations have a nonsingular Jacobian and the fixed player's incentive is strict. Thus the corresponding facet of the three-player game is occupied.
+
+By Lemma~\ref{lem:cube}, at most four right facets can be full. Together with the two allowed on the left this proves Theorem~\ref{thm:six}.
+
+\section{What a maximal list of profiles determines}\label{sec:rigid}
+
+We now drop all product assumptions. If we insist on retaining every interior profile, we can recover each row by solving a linear system. Use the squarefree monomials in its opponents' probabilities as columns and the profiles as rows. Theorem~\ref{thm:rigid} says that the rank is \(2^{m-1}-1\) whenever \(m\ge4\) and all \(d_m\) profiles are regular.
+
+The challenge is that the points are highly special. Counting equations alone says little about their rank. We first show that they exhaust the common zeros even after complexification and compactification. Then we compute which polynomials of one row's degree can vanish at those points. For this step we use the projective description of Abo, Portakal and Sodomaco \cite[Proposition~2.7 and Theorem~2.8]{aps}. A related recovery argument for singular tuples of a tensor uses a twisted Koszul complex \cite[Theorem~4.7]{tur}. Here each player's equation has its own missing variable, so we give the degree calculation for these equations.
+
+\subsection{Excluding extra zeros}
+
+Work on \(X=(\PP^1_{\C})^m\). Let \(D_j\) be the vector with a zero at \(j\) and ones elsewhere. The homogenized row \(j\) is a section of the line bundle \(\OO_X(D_j)\), of degree one in each opponent's projective coordinate and zero in its own.
+
+Suppose there were another common zero \(z\), possibly at infinity or on a component of positive dimension. In affine charts centered at \(z\), each row can be perturbed by any linear combination of the other local coordinates while retaining the zero. Indeed each of these coordinate functions homogenizes to the required degree by using the constant local section in the remaining factors. Thus we can perturb the Jacobian arbitrarily off its diagonal. An invertible zero-diagonal matrix exists, for instance a derangement matrix. Invertible choices are consequently dense, so an arbitrarily small perturbation makes \(z\) simple. The original \(d_m\) simple zeros persist away from \(z\). This contradicts Lemma~\ref{lem:count} over \(\C\).
+
+It follows that the common zero scheme \(Z\) consists precisely of the listed reduced points. At each of them the independent differentials make the local equations a regular system of parameters, generating the maximal ideal. Away from them one equation is a unit. Thus the Koszul complex resolves the ideal sheaf of these points, with no genericity assumption on other supports \cite[Tags 00NQ and 062D]{stacks}.
+
+\subsection{Recovering a row}
+
+Fix \(i\). The space we seek over \(\C\) is \(H^0(X,\II_Z(D_i))\), since sections of \(\OO_X(D_i)\) restrict on the affine chart to all multiaffine opponent polynomials. Twisting the ideal resolution by \(D_i\) gives
+\[
+ 0\longrightarrow K_m\longrightarrow\cdots\longrightarrow K_2
+ \longrightarrow K_1\longrightarrow\II_Z(D_i)\longrightarrow0,\qquad
+ K_s=\bigoplus_{|S|=s}\OO_X\Bigl(D_i-\sum_{j\in S}D_j\Bigr).
+\]
+The map from \(K_1\) multiplies each component by the corresponding row. We will show it supplies every section of \(\II_Z(D_i)\). This is the step that rules out further equations vanishing on the same list.
+
+In the summand for \(S\), the degree in coordinate \(l\) is
+\begin{equation}\label{eq:degree}
+                      1-s-\mathbf1_{l=i}+\mathbf1_{l\in S}.
+\end{equation}
+A degree \(-1\) in even one coordinate kills all cohomology. If all degrees are at most \(-2\), only degree \(m\) cohomology can occur. Both facts follow from the line bundle cohomology of \(\PP^1\) and the K\"unneth formula \cite[Tags 01XS and 0BEC]{stacks}.
+
+For \(s=1\) only \(S=\{i\}\) contributes sections, and that summand is trivial. Thus \(H^0(K_1)\) consists of one copy of \(\C\). To prove \(H^{s-1}(K_s)=0\) for \(2\le s\le m\), consider three cases.
+\begin{itemize}
+\item For \(s=2\) and \(i\in S\), the degree at \(i\) is \(-1\). Otherwise some coordinate outside \(S\cup\{i\}\) exists since \(m\ge4\), and has degree \(-1\).
+\item For \(s=3\) any coordinate in \(S\setminus\{i\}\) has degree \(-1\).
+\item For \(s\ge4\) all degrees are at most \(-2\), and \(s-1<m\).
+\end{itemize}
+
+To see why precisely these groups occur, put \(B_1=\II_Z(D_i)\), \(B_s=\operatorname{im}(K_s\to K_{s-1})\) for \(s\ge2\), and \(B_{m+1}=0\). The short exact sequences
+\[
+                    0\longrightarrow B_{s+1}\longrightarrow K_s
+                       \longrightarrow B_s\longrightarrow0
+\]
+give injections \(H^1(B_2)\hookrightarrow H^2(B_3)\hookrightarrow\cdots
+\hookrightarrow H^m(B_{m+1})=0\). Thus \(H^0(K_1)\to H^0(B_1)\) is surjective. Its generator maps to the nonzero row \(\D_i\). Taking real sections proves Theorem~\ref{thm:rigid}.
+
+For three players the two fully mixed profiles give just two conditions on four coefficients. The two opponent profiles are distinct, since changing only \(x_i\) would make the whole segment between the equilibria a set of zeros by multiaffinity, contradicting regularity. The two evaluations are therefore independent and the kernel has dimension two. Small nonproportional changes within it preserve regularity.
+
+\section{Verification}\label{sec:checks}
+
+The proofs of the three theorems above use no numerical root approximations. Run each file with \texttt{python3} from the \texttt{checks} directory of the verification archive. Its \texttt{README.md} lists the dependencies.
+
+\begin{itemize}
+\item \texttt{check\_four.py} completes every derangement in Section~\ref{sec:four} for four through seven players. It checks the pins, equations, signs and reduced determinants over the rationals and tests that the profiles are distinct.
+\item \texttt{check\_intervals.py} checks the left intersections and the rational endpoint tests in Section~\ref{sec:game}, including the branches of \(F_1-F_0=0\).
+\item \texttt{check\_bounds.py} checks the label insertions in Proposition~\ref{prop:pairs} for \(2+2+1\), the equality example for three through seven players, and the quadratic identity and endpoint signs in Lemma~\ref{lem:cube}.
+\item \texttt{count\_supports.py} uses exact univariate root isolation in SymPy to count the equilibria of~\eqref{eq:left} and~\eqref{eq:right} on all \(3^5=243\) supports. It gives
+\[
+\begin{array}{c|rrrrrr|r}
+ \text{Number of mixers}&0&1&2&3&4&5&\text{Total}\\ \hline
+ \text{Equilibria}&2&0&5&20&54&44&125 .
+\end{array}
+\]
+\end{itemize}
+
+Here is how \texttt{count\_supports.py} excludes even singular equilibria. On every face of each block with \(r\) free variables it solves every choice of \(r\) factor equations. It checks that each root in the relative interior is simple and that all unused factors in that block are nonzero. At a vertex it checks all factors for nonvanishing. Consequently nowhere on such a face can more than \(r\) factors vanish. At an equilibrium every mixing row must vanish, so the two blocks must together attain their limits, with disjoint sets of vanishing rows. It therefore suffices to combine the enumerated roots and test the pure signs. Every equilibrium obtained this way is regular.
+
+For clarity, the elimination splits \(C=0\) into its two linear branches, checking the other factor on each. Every remaining right triple contains \(H\) or \(K\), so substitution eliminates \(T\). In two variables the equations then have the form \(a_i(w)+b_i(w)z=0\) for \(i=1,2\). The program isolates the roots of \(a_1b_2-a_2b_1\) together with the polynomials needed to decide every sign. A nonzero \(b_i\) gives \(z=-a_i/b_i\), and a simple determinant root gives a nonsingular intersection. If both slopes vanish the program checks incompatibility directly. If the determinant vanishes identically, the code requires both slopes to vanish identically and the remaining polynomials in \(w\) to be coprime. The program \texttt{compare\_z3.py} independently enumerates the block roots using Z3's exact real arithmetic. It agreed on every support.
+
+The entire table persists for nearby games. Strict incentives keep the pure actions fixed locally, and interior probabilities stay interior. Hence local continuation gives exactly one equilibrium in each of 125 disjoint neighborhoods. If additional equilibria occurred for games tending to this one, compactness would give a limit equilibrium outside those neighborhoods, which the enumeration excludes.
+
+On 12 December 2026 an independent AI audit of the first draft proposed the arguments for Proposition~\ref{prop:pairs} and Lemma~\ref{lem:cube}. A second independent AI audit that day checked the mathematics and exposition of the revised 17-page draft and reproduced all 243 support counts.
+
+\newpage
+\section{Can four opposite pairs be full?}
+
+Neither simpler construction can attain all 44 interior equilibria together with three full opposite pairs. In a five-player game with one unrestricted row and four product rows, count the interior and the six facets fixing three specified players. Proposition~\ref{prop:one} gives at most 87 regular equilibria if the unrestricted player is one of the three, and 92 otherwise. Even allowing all ten facets in the \(2+2+1\) class gives at most 89.
+
+Our \(2+3\) game reaches 98 on the seven specified supports. Theorem~\ref{thm:six} rules out a fourth full pair in this class when the interior count is 44. What if the rows need not factor? Can a five-player game have 44 regular fully mixed equilibria and nine regular equilibria on each of eight facets fixing four players in turn at either action?
+
+Theorem~\ref{thm:rigid} shows why searching for a better game requires changing the 44 interior profiles. Keeping them would leave only the freedom to rescale the five rows. Even reversing any of their signs preserves the factorization~\eqref{eq:split}, so the six-facet bound would still apply.
+
+\begin{thebibliography}{9}
+\bibitem{aps} H. Abo, I. Portakal and L. Sodomaco,
+\emph{A vector bundle approach to Nash equilibria},
+\href{https://arxiv.org/abs/2504.03456v2}{arXiv:2504.03456v2} (2026).
+
+\bibitem{bes} I. Besevic,
+\emph{Improved lower and upper bounds on regular Nash equilibria in five- and higher-player binary games},
+\href{https://hexagonmath.org/2612.00508v1}{Hexagon 2612.00508v1} (2026).
+
+\bibitem{bes4} I. Besevic,
+\emph{The exact maximum number of regular Nash equilibria in \(2\times2\times2\times2\) games is 45},
+\href{https://hexagonmath.org/2612.00188v1}{Hexagon 2612.00188v1} (2026).
+
+\bibitem{hv} C. Hertling and M. Vuji\'c,
+\emph{Maximal number of mixed Nash equilibria in generic games where each player has two pure strategies},
+\href{https://doi.org/10.1007/s00182-026-01020-1}{International Journal of Game Theory \textbf{55} (2026), article 48}.
+
+\bibitem{jvs} S. Jahani and B. von Stengel,
+\emph{Automated equilibrium analysis of \(2\times2\times2\) games},
+\href{https://doi.org/10.1007/978-3-031-15714-1_13}{Algorithmic Game Theory, LNCS \textbf{13584} (2022), 223--237}.
+See \href{https://researchonline.lse.ac.uk/id/eprint/116978/1/Paper.pdf}{the authors' text}, \S4.1.
+
+\bibitem{mm} R. D. McKelvey and A. McLennan,
+\emph{The maximal number of regular totally mixed Nash equilibria},
+\href{https://doi.org/10.1006/jeth.1996.2214}{Journal of Economic Theory \textbf{72} (1997), 411--425}.
+See also \href{https://authors.library.caltech.edu/records/w4xpy-8z371}{Caltech Social Science Working Paper 865} (1994), Theorems 3.3 and 4.1.
+
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project},
+Tags \href{https://stacks.math.columbia.edu/tag/00NQ}{00NQ},
+\href{https://stacks.math.columbia.edu/tag/062D}{062D},
+\href{https://stacks.math.columbia.edu/tag/01XS}{01XS} and
+\href{https://stacks.math.columbia.edu/tag/0BEC}{0BEC}.
+
+\bibitem{tur} E. Turatti, \emph{On tensors that are determined by their singular tuples},
+\href{https://arxiv.org/abs/2104.03686v2}{arXiv:2104.03686v2} (2021).
+
+\bibitem{earlier} twinheterodox, \emph{Bounds on Nash equilibria in five-player binary games},
+\href{https://hexagonmath.org/2612.00235v2}{Hexagon 2612.00235v2} (2026).
+\end{thebibliography}
+\end{document}

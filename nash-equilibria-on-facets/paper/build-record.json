@@ -1,0 +1,18 @@
+{
+  "source": "paper/nash-equilibria-on-facets.tex",
+  "output": "output/pdf/nash-equilibria-on-facets.pdf",
+  "verification_archive": "output/pdf/nash-equilibria-on-facets-checks.zip",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "passes": 2,
+  "source_date_epoch": 1797033600,
+  "pages": 17,
+  "author": "twinheterodox",
+  "warnings": [],
+  "clean_builds_identical": true,
+  "internal_links_checked": 71,
+  "python": "3.14.4",
+  "sympy": "1.14.0",
+  "optional_z3_solver": "5.5.0.0",
+  "standard_checks": "Matched expected-output.txt in a clean extraction",
+  "additional_check": "Z3 and SymPy agreed on all 243 supports"
+}
