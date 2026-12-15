@@ -1,0 +1,19 @@
+{
+  "challenge_module": "NashFacetsChallenge",
+  "solution_module": "NashFacetsSolution",
+  "theorem_names": [
+    "NashFacets.elimination",
+    "NashFacets.distinct_abscissas",
+    "NashFacets.slope_change",
+    "NashFacets.cube",
+    "NashFacets.unused_factor",
+    "NashFacets.left_intersections",
+    "NashFacets.six_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

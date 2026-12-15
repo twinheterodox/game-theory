@@ -1,0 +1,124 @@
+version: v0.4
+project:
+  name: A three-player obstruction and intersections of Nash facet factors
+  description: Lean proves the obstruction for a bilinear three-player system, the resulting count
+    under the facet restrictions, and two interior intersections of each indicated pair of left factors.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.OC
+  msc2020:
+  - 91A10
+  - 91A06
+sources:
+- title: A five-player binary game with 44 fully mixed Nash equilibria and nine on each of six facets
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01451v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Automated equilibrium analysis of 2×2×2 games
+  authors:
+  - S. Jahani
+  - B. von Stengel
+  id: https://doi.org/10.1007/978-3-031-15714-1_13
+  type: paper
+  relationship: background
+  note: Elimination for three-player games.
+- title: The exact maximum number of regular Nash equilibria in 2×2×2×2 games is 45
+  authors:
+  - I. Besevic
+  id: https://hexagonmath.org/2612.00188v1
+  type: paper
+  relationship: background
+  note: Comparison for facet counts.
+- title: The maximal number of regular totally mixed Nash equilibria
+  authors:
+  - R. D. McKelvey
+  - A. McLennan
+  id: https://doi.org/10.1006/jeth.1996.2214
+  type: paper
+  relationship: background
+  note: Background for support capacities.
+- title: Bounds on Nash equilibria in five-player binary games
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.00235v2
+  type: paper
+  relationship: background
+  note: Earlier bounds. No proof modules from this project are imported.
+status:
+  scope: Selected results only. 7 targets. Lean proves the obstruction for a bilinear three-player
+    system, the resulting count under the facet restrictions, and two interior intersections of each
+    indicated pair of left factors. Proof placeholders occur only in the independent Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Under human direction, developed the mathematical argument and prepared the manuscript
+      and checks. OpenAI models via the API also contributed to the constructions and proofs. An independent
+      audit suggested the stronger bound and the three-player obstruction. See https://hexagonmath.org/2612.01451v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
+      audited the axioms and replayed the proofs with Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second covers the
+    subsequent Lean formalization.
+fidelity:
+  divergences: The obstruction uses the nonzero cofactor alternative for a regular zero and explicit
+    interior, endpoint and sign conditions. The count assumes the cyclic restrictions and the bound
+    on left facets. The five-player support reduction, right factors, complete root counts and regularity
+    of the constructed game remain outside the proof.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
+    the proof library.
+alignment:
+  namespace: NashFacets
+  statements:
+  - source: Section 6, bilinear elimination identity
+    lean: NashFacets.elimination
+    module: NashFacetsSolution
+    status: proved
+  - source: Section 6, distinct first coordinates under the cofactor condition
+    lean: NashFacets.distinct_abscissas
+    module: NashFacetsSolution
+    status: proved
+  - source: Section 6, change of sign of an affine slope
+    lean: NashFacets.slope_change
+    module: NashFacetsSolution
+    status: proved
+  - source: Section 6, obstruction to occupying the remaining two directions
+    lean: NashFacets.cube
+    module: NashFacetsSolution
+    status: proved
+  - source: Section 5, unused left factor at an intersection
+    lean: NashFacets.unused_factor
+    module: NashFacetsSolution
+    status: proved
+  - source: Section 5, two interior intersections of the left factors
+    lean: NashFacets.left_intersections
+    module: NashFacetsSolution
+    status: proved
+  - source: Section 6, six-facet bound under cyclic restrictions
+    lean: NashFacets.six_bound
+    module: NashFacetsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib.
