@@ -20,7 +20,15 @@ If the common partition has blocks of size at most two, the interior and **all t
 - **Sections 1–4** extend the [earlier three-facet construction](https://hexagonmath.org/2612.00235v2) to four facets for every game size from four players up. For at least five players, they show why changing one product row cannot suffice. Proposition 7 gives the sharp bound for pairs and singletons.
 - **Sections 5–6** give the five-player game, establish the seven maxima by rational sign tests and prove the upper bound of six individual full facets. The proof uses a restriction on which facets of a three-player game can contain regular equilibria.
 - **Section 7** shows that for four or more players, a full list of regular fully mixed equilibria determines each player's payoff difference up to a nonzero scalar.
-- **Sections 8–9** verify the remaining counts and ask whether a fourth opposite pair can be attained without the factorization assumption.
+- **Sections 8–10** verify the remaining counts and ask whether a fourth opposite pair can be attained without the factorization assumption.
+
+## Lean
+
+[Verified targets and proof sources](https://github.com/twinheterodox/game-theory/blob/de1725cf9cf89fc907d8d9d69492d2873952f242/nash-equilibria-on-facets/lean/README.md) · [Current project](lean/README.md)
+
+Lean proves the obstruction for a bilinear three-player system, the resulting count under the facet restrictions, and two interior intersections of each indicated pair of left factors.
+
+The obstruction uses the nonzero cofactor alternative for a regular zero and explicit interior, endpoint and sign conditions. The count assumes the cyclic restrictions and the bound on left facets. The five-player support reduction, right factors, complete root counts and regularity of the constructed game remain outside the proof.
 
 ## Reproduce the paper
 

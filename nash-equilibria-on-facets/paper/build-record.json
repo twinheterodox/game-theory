@@ -14,5 +14,5 @@
   "sympy": "1.14.0",
   "optional_z3_solver": "5.5.0.0",
   "standard_checks": "Matched expected-output.txt in a clean extraction",
-  "additional_check": "Z3 and SymPy agreed on all 243 supports"
+  "additional_check": "The original verification used Z3 and SymPy on all 243 supports. This proof-link revision reruns the four standard checks."
 }
