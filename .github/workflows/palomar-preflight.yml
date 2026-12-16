@@ -1,0 +1,22 @@
+name: Palomar preflight for nash equilibria on facets
+
+on:
+  push:
+    branches: [palomar-preflight-chain-1653900]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/game-theory
+      commit: 1653900771bc44cc73673526910729e0b2fd3993
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain1653900
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"nash-equilibria-on-facets/lean","comparator_config_path":"nash-equilibria-on-facets/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
