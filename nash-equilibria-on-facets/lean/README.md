@@ -1,22 +1,57 @@
-# A three-player obstruction and intersections of Nash facet factors
+# A five-player binary game with 44 fully mixed Nash equilibria and nine on each of six facets
 
-[Hexagon 2612.01451v1](https://hexagonmath.org/2612.01451v1) · [Paper](../output/pdf/nash-equilibria-on-facets.pdf) · [Statements](NashFacetsChallenge.lean) · [Proofs](NashFacets.lean) · [Metadata](formalization.yaml)
+[Paper](../output/pdf/nash-equilibria-on-facets.pdf) · [Hexagon 2612.01451v1](https://hexagonmath.org/2612.01451v1) · [Statements](NashFacetsChallenge.lean) · [Proofs](NashFacets/) · [Metadata](formalization.yaml)
 
-Lean proves the obstruction for a bilinear three-player system, the resulting count under the facet restrictions, and two interior intersections of each indicated pair of left factors.
+Lean proves Theorems 1–3 and Propositions 6 and 7. It checks the rational game on all 243 supports, proves that all 125 equilibria are regular and shows that the entire table persists under small changes in payoffs.
 
-## Scope
+## Where the 125 equilibria occur
 
-The obstruction uses the nonzero cofactor alternative for a regular zero and explicit interior, endpoint and sign conditions. The count assumes the cyclic restrictions and the bound on left facets. The five-player support reduction, right factors, complete root counts and regularity of the constructed game remain outside the proof.
+| Players mixing | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Equilibria | 2 | 0 | 5 | 20 | 54 | 44 |
 
-| Lean theorem | Part of the paper checked |
+The [explicit game](NashFacets/Example.lean) has nine equilibria on each facet fixing player 0, 2 or 4. These six facets and the interior account for 98 equilibria. [The support table](NashFacets/Forecast.lean) specifies a count for every pattern of pure actions and mixers. [The final proof](NashFacets/Attainment.lean) shows that every equilibrium is regular and that all these counts persist in a neighborhood in the space of payoff tables.
+
+The [support model](NashFacets/Support.lean) uses weak incentives for Nash equilibria and strict incentives for regular equilibria. A pure coordinate contributes its own identity equation, leaving the active Jacobian test unchanged. Lean checks [rational certificates](NashFacets/Validation.lean) and [the census](NashFacets/Census.lean) directly. Bounds on simple roots and [exhaustion](NashFacets/Exhaust.lean) exclude additional roots, including singular ones. The proof does not depend on running the paper's Python programs.
+
+## What the upper bounds require
+
+The six-facet limit assumes 44 regular interior equilibria and the common partition into two and three players. For pairs and singletons the sharp bound of 89 counts the interior and **all** facets, regardless of the interior count. A matching for a fixed allocation is a choice of one bijection in every block. The proof counts the choices together and shows that every combination of roots works when the support is full.
+
+For four or more players, [payoff recovery](NashFacets/Rigidity.lean) uses only a maximal list of regular interior equilibria. It determines each payoff difference up to a nonzero multiplier. The proof uses [polynomial descent](NashFacets/Descend.lean) in place of the cohomology argument in the paper. The question about eight full facets without a factorization assumption remains open.
+
+## Compared statements
+
+The names below are in the namespace `NashFacets`.
+
+| Lean theorem | Result |
 | --- | --- |
-| [`elimination`](NashFacets.lean#L34) | Section 6, bilinear elimination identity |
-| [`distinct_abscissas`](NashFacets.lean#L43) | Section 6, distinct first coordinates under the cofactor condition |
-| [`slope_change`](NashFacets.lean#L82) | Section 6, change of sign of an affine slope |
-| [`cube`](NashFacets.lean#L107) | Section 6, obstruction to occupying the remaining two directions |
-| [`unused_factor`](NashFacets.lean#L144) | Section 5, unused left factor at an intersection |
-| [`left_intersections`](NashFacets.lean#L151) | Section 5, two interior intersections of the left factors |
-| [`six_bound`](NashFacets.lean#L180) | Section 6, six-facet bound under cyclic restrictions |
+| [`capacity_bound`](NashFacets/Capacity.lean) | Section 2, Lemma 4. Simple common zeros for any sets of allowed variables |
+| [`rows_fit`](NashFacets/Payoffs.lean) | Section 1. Payoff differences are multiaffine in the opponents |
+| [`tabulate_rows`](NashFacets/Payoffs.lean) | Section 1. Pure outcome tables realize the prescribed rows |
+| [`Regular.nash`](NashFacets/Support.lean) | Section 1. Regular profiles satisfy the full Nash conditions |
+| [`Attains.bound`](NashFacets/Support.lean) | Section 1. Derangement bound for any fixed support |
+| [`regular_finite`](NashFacets/Mirror.lean) | Section 1. Finiteness of the regular equilibria on a support |
+| [`Full.count_eq`](NashFacets/Mirror.lean) | Section 1. Exact count on a full support |
+| [`Factors.pair_bound`](NashFacets/PairBound.lean) | Section 4, Proposition 7. Loss for selected singletons and pairs |
+| [`Factors.small_bound`](NashFacets/PairBound.lean) | Section 4, Proposition 7. Upper bound for blocks of size at most two |
+| [`Factors.allocation_bound`](NashFacets/Saturate.lean) | Section 2, Lemma 5. Bound for the selected factor equations |
+| [`Factors.filled`](NashFacets/Saturate.lean) | Section 2, Lemma 5. Full supports saturate every compatible allocation |
+| [`Factors.all_combinations`](NashFacets/Saturate.lean) | Section 2, Lemma 5. Every combination gives a simple root and a regular equilibrium |
+| [`sharp_pairs`](NashFacets/Sharp.lean) | Section 4, Proposition 7. Rational attainment for pairs and singletons |
+| [`five_sharp`](NashFacets/Sharp.lean) | Section 4, Proposition 7. Sharp bound of 89 for five players |
+| [`Ordinary.one_row_bound`](NashFacets/OneBound.lean) | Section 4, Proposition 6. Loss with one unrestricted row |
+| [`Ordinary.five_loss`](NashFacets/Necessity.lean) | Section 4. Bound of 78 for two chosen players out of five |
+| [`Ordinary.two_special`](NashFacets/Necessity.lean) | Theorem 2. Necessity of two nonproduct rows from five players onward |
+| [`four_facets`](NashFacetsSolution.lean) | Theorem 2. Rational construction of four full facets and open persistence for all m ≥ 4 |
+| [`Trio.cube_faces`](NashFacets/CubeFaces.lean) | Section 6, Lemma 8. Four occupied facets force two opposite pairs |
+| [`SplitFive.six`](NashFacets/Six.lean) | Theorem 1. Upper bound of six full facets for the two plus three factorization |
+| [`rational_example`](NashFacetsSolution.lean) | Theorem 1 and Sections 5 and 8. Exact rational game, all 243 supports, regularity and persistence |
+| [`payoff_recovery`](NashFacets/Rigidity.lean) | Theorem 3. All vanishing rows lie on the specified line |
+| [`same_rows`](NashFacets/Rigidity.lean) | Section 7. The same maximal list determines the rows up to nonzero factors |
+| [`Exception.two_evaluations`](NashFacetsSolution.lean) | Section 7. Two independent evaluations and nonproportional perturbations for three players |
+
+The persistence, interpolation grid, column and capacity arguments adapt the earlier five-player Nash proof. The inverse and contraction arguments also draw on that project. All the required Lean code is included here. See the [pinned Apache-2.0 source](https://github.com/twinheterodox/game-theory/tree/8426d597cfe69aebd277f7f0f29d06f22262d51c/five-player-nash-bounds/lean).
 
 ## Reproduce the checks
 
@@ -29,6 +64,6 @@ lake build NashFacetsChallenge
 sh compare.sh
 ```
 
-The [Solution](NashFacetsSolution.lean) imports the proofs. The independent Challenge contains statement placeholders so Comparator can check the [target list](comparator.json) against a separate specification. The proof module contains no placeholders. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [Solution](NashFacetsSolution.lean) imports the proofs. The independent Challenge contains statement placeholders so Comparator can check the [target list](comparator.json) against a separate specification. The proof modules contain no placeholders. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The [comparison script](compare.sh) needs `leanexport` and the Lake Comparator command. It forwards extra options to Comparator. For independent replay, specify a local configuration with con-ron and nanoda alongside the Lean kernel.
