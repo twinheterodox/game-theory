@@ -24,11 +24,9 @@ If the common partition has blocks of size at most two, the interior and **all t
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/game-theory/blob/de1725cf9cf89fc907d8d9d69492d2873952f242/nash-equilibria-on-facets/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/game-theory/blob/1653900771bc44cc73673526910729e0b2fd3993/nash-equilibria-on-facets/lean/README.md) · [Current project](lean/README.md)
 
-Lean proves the obstruction for a bilinear three-player system, the resulting count under the facet restrictions, and two interior intersections of each indicated pair of left factors.
-
-The obstruction uses the nonzero cofactor alternative for a regular zero and explicit interior, endpoint and sign conditions. The count assumes the cyclic restrictions and the bound on left facets. The five-player support reduction, right factors, complete root counts and regularity of the constructed game remain outside the proof.
+Lean proves Theorems 1–3 and Propositions 6 and 7. It checks the rational game on all 243 supports, proves that all 125 equilibria are regular and shows that the entire table persists under small changes in payoffs.
 
 ## Reproduce the paper
 
