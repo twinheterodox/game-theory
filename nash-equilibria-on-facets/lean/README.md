@@ -16,9 +16,11 @@ The [support model](NashFacets/Support.lean) uses weak incentives for Nash equil
 
 ## What the upper bounds require
 
-The six-facet limit assumes 44 regular interior equilibria and the common partition into two and three players. For pairs and singletons the sharp bound of 89 counts the interior and **all** facets, regardless of the interior count. A matching for a fixed allocation is a choice of one bijection in every block. The proof counts the choices together and shows that every combination of roots works when the support is full.
+The six-facet limit assumes 44 regular interior equilibria and the common partition into two and three players. For pairs and singletons the sharp bound of 89 counts the interior and **all** facets, regardless of the interior count. A matching for a fixed allocation is a choice of one bijection in every block. On a full support, fix a compatible allocation of positive capacity. Every real common zero of the selected factor equations is simple, lies in the relative interior of the support and satisfies all strict incentive tests for the pure players. Thus every such zero gives a regular equilibrium.
 
-For four or more players, [payoff recovery](NashFacets/Rigidity.lean) uses only a maximal list of regular interior equilibria. It determines each payoff difference up to a nonzero multiplier. The proof uses [polynomial descent](NashFacets/Descend.lean) in place of the cohomology argument in the paper. The question about eight full facets without a factorization assumption remains open.
+Proposition 6 starts at five players. The Lean inequality `Ordinary.one_row_bound` also holds below five. For three players with two product rows, it bounds the combined number of regular equilibria in the interior and on the four facets fixing either of those two players by four.
+
+For four or more players, [payoff recovery](NashFacets/Rigidity.lean) uses only a maximal list of regular interior equilibria. It determines each payoff difference up to a nonzero multiplier. The proof uses [polynomial descent](NashFacets/Descend.lean) in place of the cohomology argument in the paper. For three players the same list can arise from nonproportional payoff differences. The question about eight full facets without a factorization assumption remains open.
 
 ## Compared statements
 
@@ -37,10 +39,10 @@ The names below are in the namespace `NashFacets`.
 | [`Factors.small_bound`](NashFacets/PairBound.lean) | Section 4, Proposition 7. Upper bound for blocks of size at most two |
 | [`Factors.allocation_bound`](NashFacets/Saturate.lean) | Section 2, Lemma 5. Bound for the selected factor equations |
 | [`Factors.filled`](NashFacets/Saturate.lean) | Section 2, Lemma 5. Full supports saturate every compatible allocation |
-| [`Factors.all_combinations`](NashFacets/Saturate.lean) | Section 2, Lemma 5. Every combination gives a simple root and a regular equilibrium |
+| [`Factors.all_combinations`](NashFacets/Saturate.lean) | Section 2, Lemma 5. Every real common zero under a compatible allocation of positive capacity on a full support is simple and regular |
 | [`sharp_pairs`](NashFacets/Sharp.lean) | Section 4, Proposition 7. Rational attainment for pairs and singletons |
 | [`five_sharp`](NashFacets/Sharp.lean) | Section 4, Proposition 7. Sharp bound of 89 for five players |
-| [`Ordinary.one_row_bound`](NashFacets/OneBound.lean) | Section 4, Proposition 6. Loss with one unrestricted row |
+| [`Ordinary.one_row_bound`](NashFacets/OneBound.lean) | Section 4, Proposition 6. Loss with one unrestricted row, including games with fewer than five players |
 | [`Ordinary.five_loss`](NashFacets/Necessity.lean) | Section 4. Bound of 78 for two chosen players out of five |
 | [`Ordinary.two_special`](NashFacets/Necessity.lean) | Theorem 2. Necessity of two nonproduct rows from five players onward |
 | [`four_facets`](NashFacetsSolution.lean) | Theorem 2. Rational construction of four full facets and open persistence for all m ≥ 4 |

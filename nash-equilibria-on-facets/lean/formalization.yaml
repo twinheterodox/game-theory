@@ -2,9 +2,10 @@ version: v0.4
 project:
   name: A five-player binary game with 44 fully mixed Nash equilibria and nine on each of six
     facets
-  description: Lean proves Theorems 1–3 and Propositions 6 and 7. It checks the rational game
-    on all 243 supports, proves that all 125 equilibria are regular and shows that the entire
-    table persists under small changes in payoffs.
+  description: |-
+    A rational five-player binary game has 44 regular fully mixed equilibria and nine on each of six facets. Lean checks all 243 supports, proves regularity of all 125 equilibria and shows that the entire census persists under small payoff changes. With 44 regular interior equilibria and a common factorization into blocks of two and three players, at most six facets can be full. For blocks of size at most two, the sharp bound for regular equilibria in the interior and on all ten facets together is 89.
+
+    For every number of players at least four, a rational game attains the interior maximum and four full facets, with all five counts stable under small changes in payoffs. In this range a maximal list of regular fully mixed equilibria determines each payoff difference up to a nonzero scalar. For three players such a list can leave nonproportional payoff differences.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -96,6 +97,8 @@ fidelity:
     at capacity. It replaces the sheaf cohomology argument by multigraded polynomial identities
     and descent on a cube. The auxiliary computation scripts and the open question about eight
     facets without factorization are outside the comparison.
+    On a full support, fix a compatible allocation of positive capacity. Every real common zero of the selected factor equations is simple, lies in the relative interior of the support and satisfies all strict incentive tests for the pure players. Thus every such zero gives a regular equilibrium.
+    Proposition 6 starts at five players. The Lean inequality `Ordinary.one_row_bound` also holds below five. For three players with two product rows, it bounds the combined number of regular equilibria in the interior and on the four facets fixing either of those two players by four.
 review:
   status: self-assessed
   notes: The paper reports separate AI audits of the manuscript. Codex reviewed the correspondence
@@ -147,7 +150,7 @@ alignment:
     lean: NashFacets.Factors.filled
     module: NashFacetsSolution
     status: proved
-  - source: Section 2, Lemma 5. Every combination gives a simple root and a regular equilibrium
+  - source: Section 2, Lemma 5. Every real common zero under a compatible allocation of positive capacity on a full support is simple and regular
     lean: NashFacets.Factors.all_combinations
     module: NashFacetsSolution
     status: proved
@@ -159,7 +162,7 @@ alignment:
     lean: NashFacets.five_sharp
     module: NashFacetsSolution
     status: proved
-  - source: Section 4, Proposition 6. Loss with one unrestricted row
+  - source: Section 4, Proposition 6. Loss with one unrestricted row, including games with fewer than five players
     lean: NashFacets.Ordinary.one_row_bound
     module: NashFacetsSolution
     status: proved

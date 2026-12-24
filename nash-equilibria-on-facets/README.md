@@ -28,6 +28,10 @@ If the common partition has blocks of size at most two, the interior and **all t
 
 Lean proves Theorems 1–3 and Propositions 6 and 7. It checks the rational game on all 243 supports, proves that all 125 equilibria are regular and shows that the entire table persists under small changes in payoffs.
 
+On a full support, fix a compatible allocation of positive capacity. Every real common zero of the selected factor equations is simple, lies in the relative interior of the support and satisfies all strict incentive tests for the pure players. Thus every such zero gives a regular equilibrium.
+
+Proposition 6 starts at five players. The Lean inequality `Ordinary.one_row_bound` also holds below five. For three players with two product rows, it bounds the combined number of regular equilibria in the interior and on the four facets fixing either of those two players by four.
+
 ## Reproduce the paper
 
 From this directory, using Python with SymPy and a TeX installation including pdfLaTeX, TikZ and microtype, run
