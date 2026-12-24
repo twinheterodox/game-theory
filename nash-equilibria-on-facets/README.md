@@ -24,7 +24,7 @@ If the common partition has blocks of size at most two, the interior and **all t
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/game-theory/blob/1653900771bc44cc73673526910729e0b2fd3993/nash-equilibria-on-facets/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/game-theory/blob/de8a776b6605e39cd5e2dbc888b3e949d001ad41/nash-equilibria-on-facets/lean/README.md) · [Current project](lean/README.md)
 
 Lean proves Theorems 1–3 and Propositions 6 and 7. It checks the rational game on all 243 supports, proves that all 125 equilibria are regular and shows that the entire table persists under small changes in payoffs.
 

@@ -15,8 +15,8 @@
   "optional_z3_solver": "5.5.0.0",
   "standard_checks": "Matched expected-output.txt in a clean extraction",
   "additional_check": "The original verification used Z3 and SymPy on all 243 supports. This proof-link revision reruns the four standard checks.",
-  "source_sha256": "38389c19882257329601ec42d268d8e7976ad724da76ebd6e5c8d9eea946f953",
-  "pdf_sha256": "9b47b36243cbcfae94b568fea22376e44a6eb89b4284d177fc0f3e31a09e23b6",
-  "lean": "https://github.com/twinheterodox/game-theory/blob/1653900771bc44cc73673526910729e0b2fd3993/nash-equilibria-on-facets/lean/README.md",
+  "source_sha256": "54dbfddf5894f7c2dcdc320d813968357b67382ff6f584b4bdb83838614f0da7",
+  "pdf_sha256": "7e9f61915394702d82d69165a785737813ef0a7901b3eef12e2a1b9bd559a561",
+  "lean": "https://github.com/twinheterodox/game-theory/blob/de8a776b6605e39cd5e2dbc888b3e949d001ad41/nash-equilibria-on-facets/lean/README.md",
   "lean_link_page": 16
 }
